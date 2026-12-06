@@ -19,23 +19,16 @@ public class AboutService {
 
 
     public AboutDTO getAbout() {
-        try {
-            return AboutDTO.wrap(repository.findAll().getLast());
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+        return AboutDTO.wrap(repository.findById(1L).orElseThrow(
+            () -> new ResponseStatusException(HttpStatus.NOT_FOUND))
+        );
     }
 
     public void createAbout(AboutDTO aboutDTO) {
-        try {
-            repository.save(About.wrap(aboutDTO));
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+        repository.save(About.wrap(aboutDTO));
     }
 
+    
     public void editAbout(AboutDTO aboutDTO) {
         About about = repository.findById(1L)
             .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404))
