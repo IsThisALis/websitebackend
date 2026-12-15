@@ -1,0 +1,18 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+
+spring:
+  jpa:
+    defer-datasource-initialization: true
+    
+  web:
+    cors:
+      allowed-origins: ${FRONT_URL}
+      max-age: 3600
+
+  cache:
+    cache-names: posts,post
+
+  profiles:
+    default: db,admin

@@ -1,0 +1,6 @@
+spring:
+    security:
+        user:
+            name: ${ADMIN_USER:admin}
+            password: ${ADMIN_PASSWORD:admin}
+            roles: USER

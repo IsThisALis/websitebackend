@@ -1,0 +1,14 @@
+spring: 
+    datasource:
+        url: jdbc:postgresql://${PGHOST:localhost}:${PGPORT:5432}/${PGNAME:mydb}
+        username: ${PGUSER:db}
+        password: ${PGPASSWORD:12345}
+    #jpa:
+        #hibernate:
+            #ddl-auto: validate
+            #dialect: postgresql
+
+#jakarta:
+    #persistence:
+        #jdbc:
+            #url: ${spring.datasource.url}
