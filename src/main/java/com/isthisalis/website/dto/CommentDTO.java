@@ -7,20 +7,11 @@ import com.isthisalis.website.entity.Comment;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.Value;
 
-@Value
-public class CommentDTO {
-
-    @NotBlank(message = "Author cannot be empty!")
-    @Max(value = 50, message = "Maximum of 50 symbols!")
-    String author;
-
-    @NotBlank
-    @Size(max = 500)
-    String body;
-
-    Instant createdAt;
+public record CommentDTO(
+    @NotBlank(message = "Author cannot be empty!") @Max(value = 50, message = "Maximum of 50 symbols!") String author,
+    @NotBlank @Size(max = 500) String body, 
+    Instant createdAt) {
 
     public static CommentDTO wrap(Comment comment) {
         return new CommentDTO(comment.getAuthor(), comment.getBody(), comment.getCreatedAt());

@@ -27,9 +27,9 @@ public class Comment {
 
     public static Comment wrap(CommentDTO commentDTO) {
       return Comment.builder()
-        .author(commentDTO.getAuthor())
-        .body(commentDTO.getBody())
-        .createdAt(commentDTO.getCreatedAt())
+        .author(commentDTO.author())
+        .body(commentDTO.body())
+        .createdAt(commentDTO.createdAt())
         .build();
     }
 }

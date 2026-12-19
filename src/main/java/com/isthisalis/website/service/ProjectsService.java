@@ -43,10 +43,10 @@ public class ProjectsService {
         Project project = repository.findById(id)
             .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404)));
 
-        project.setName(projectDTO.getName());
-        project.setDescription(projectDTO.getDescription());
-        project.setTechstack(projectDTO.getTechStack());
-        project.setUrl(projectDTO.getUrl());
+        project.setName(projectDTO.name());
+        project.setDescription(projectDTO.description());
+        project.setTechstack(projectDTO.techStack());
+        project.setUrl(projectDTO.url());
     }
 
 

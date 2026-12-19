@@ -29,7 +29,7 @@ public class AboutController {
 
 
     @PostMapping
-    public void createAbout(@RequestBody AboutDTO aboutDTO) {
+    public void createAbout(@Valid @RequestBody AboutDTO aboutDTO) {
         aboutService.createAbout(aboutDTO);
     }
 

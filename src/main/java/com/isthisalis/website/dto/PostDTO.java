@@ -5,19 +5,16 @@ import java.util.Set;
 
 import com.isthisalis.website.entity.Post;
 
-import lombok.Value;
-
 /**
  * Post
  */
-@Value
-public class PostDTO {
-  long id;
-  String title;
-  String content;
-  String image;
-  Instant date;
-  Set<TagDTO> tag;
+public record PostDTO( 
+  long id,
+  String title,
+  String content,
+  String image,
+  Instant date,
+  Set<TagDTO> tag) {
 
   public static PostDTO wrap(Post post) {
         return new PostDTO(post.getId(), post.getTitle(), 

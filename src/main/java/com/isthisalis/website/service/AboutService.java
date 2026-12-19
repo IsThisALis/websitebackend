@@ -34,9 +34,9 @@ public class AboutService {
             .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404))
         );
 
-        about.setTitle(aboutDTO.getTitle());
-        about.setContent(aboutDTO.getContent());
-        about.setTechstack(aboutDTO.getTechStack());
+        about.setTitle(aboutDTO.title());
+        about.setContent(aboutDTO.content());
+        about.setTechstack(aboutDTO.techStack());
     }
 
     public void deleteAbout() {

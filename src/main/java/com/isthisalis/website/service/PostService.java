@@ -79,8 +79,8 @@ public class PostService {
     public void editComment(long commentId, CommentDTO commentDTO) {
         Comment comment = commentRepository.findById(commentId)
             .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404)));
-        comment.setAuthor(commentDTO.getAuthor());
-        comment.setBody(commentDTO.getBody());
+        comment.setAuthor(commentDTO.author());
+        comment.setBody(commentDTO.body());
     }
 
      
@@ -101,9 +101,9 @@ public class PostService {
         Post post = postRepository.findById(postId)
             .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404)));
 
-        post.setContent(postDTO.getContent());
-        post.setTitle(postDTO.getTitle());
-        post.setImage(postDTO.getImage());
+        post.setContent(postDTO.content());
+        post.setTitle(postDTO.title());
+        post.setImage(postDTO.image());
         return postDTO;
     }
 

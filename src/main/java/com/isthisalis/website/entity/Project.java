@@ -24,9 +24,9 @@ public class Project {
 
   public static Project wrap(ProjectDTO projectDTO) {
     return Project.builder()
-      .name(projectDTO.getName())
-      .description(projectDTO.getDescription())
-      .techstack(projectDTO.getTechStack())
+      .name(projectDTO.name())
+      .description(projectDTO.description())
+      .techstack(projectDTO.techStack())
       .build();
   }
 }

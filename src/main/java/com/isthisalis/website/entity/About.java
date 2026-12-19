@@ -22,9 +22,9 @@ public class About {
 
     public static About wrap(AboutDTO aboutDTO) {
       return About.builder() 
-        .title(aboutDTO.getTitle())
-        .content(aboutDTO.getContent())
-        .techstack(aboutDTO.getTechStack())
+        .title(aboutDTO.title())
+        .content(aboutDTO.content())
+        .techstack(aboutDTO.techStack())
         .build();
     }
 }

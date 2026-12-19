@@ -48,10 +48,10 @@
 
     public static Post wrap(PostDTO postDTO) {
       return Post.builder()
-        .title(postDTO.getTitle())
-        .content(postDTO.getContent())
-        .createdAt(postDTO.getDate())
-        .image(postDTO.getImage())
+        .title(postDTO.title())
+        .content(postDTO.content())
+        .createdAt(postDTO.date())
+        .image(postDTO.image())
         .build();
     }
   }
