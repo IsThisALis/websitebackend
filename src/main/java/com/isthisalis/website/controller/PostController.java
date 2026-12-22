@@ -24,29 +24,30 @@ import lombok.RequiredArgsConstructor;
 @RequestMapping("/api/posts")
 public class PostController {
     
-    /**
-     * Post 
-     */
+
     private final PostService postService;
+
 
     @GetMapping("/{postId}/comments")
     public List<CommentDTO> getComments(@PathVariable long postId) {
         return postService.getComments(postId);
     }
 
+
     @PostMapping("/{postId}/comments")
     public void addComment(@PathVariable long postId, @Valid @RequestBody CommentDTO comment) {
         postService.addComment(postId, comment);
     }
 
+
     @PatchMapping("/{postId}/comments/{commentId}")
-    public void editComment(@PathVariable long commentId, @Valid @RequestBody CommentDTO commentDTO) {
+    public void editComment(@PathVariable long postId, @PathVariable long commentId, @Valid @RequestBody CommentDTO commentDTO) {
         postService.editComment(commentId, commentDTO);
     }
 
 
     @DeleteMapping("/{postId}/comments/{commentId}")
-    public void deleteComment(@PathVariable long commentId) {
+    public void deleteComment(@PathVariable long postId, @PathVariable long commentId) {
         postService.deleteComment(commentId);
     }
 
@@ -56,13 +57,14 @@ public class PostController {
         return postService.getAllPosts();
     }
 
+
     @GetMapping("/{postId}")
     public PostDTO getPost(@PathVariable long postId) {
         return postService.getPost(postId);
     }
 
 
-    @DeleteMapping("/{postId}/delete")
+    @DeleteMapping("/{postId}")
     public void deletePost(@PathVariable long postId) {
         postService.deletePost(postId);
     }
@@ -72,6 +74,7 @@ public class PostController {
     public void editPost(@PathVariable long postId, @Valid @RequestBody PostDTO postDTO) {
         postService.editPost(postId, postDTO);
     }
+    
 
     @PostMapping
     public void addPost(@Valid @RequestBody PostDTO post) {
