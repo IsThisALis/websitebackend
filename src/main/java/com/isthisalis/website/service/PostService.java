@@ -7,7 +7,6 @@ import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -61,7 +60,7 @@ public class PostService {
     @CacheEvict(value = "comments", key = "#postId")
     public void addComment(long postId, CommentDTO commentDTO) {
         Post post = postRepository.findById(postId)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404)));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         Comment comment = Comment.wrap(commentDTO);
         comment.setPost(post);
         post.getComments().add(comment);
@@ -78,7 +77,7 @@ public class PostService {
     @CacheEvict(value = "comments", allEntries = true)
     public void editComment(long commentId, CommentDTO commentDTO) {
         Comment comment = commentRepository.findById(commentId)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404)));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         comment.setAuthor(commentDTO.author());
         comment.setBody(commentDTO.body());
     }
@@ -99,8 +98,8 @@ public class PostService {
     )
     public PostDTO editPost(long postId, PostDTO postDTO) {
         Post post = postRepository.findById(postId)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404)));
-
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+            
         post.setContent(postDTO.content());
         post.setTitle(postDTO.title());
         post.setImage(postDTO.image());
