@@ -1,8 +1,8 @@
 package com.isthisalis.website.service;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.isthisalis.website.dto.AboutDTO;
@@ -13,11 +13,12 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class AboutService {
     
     private final AboutRepository repository;
 
-
+    @Transactional(readOnly = true)
     public AboutDTO getAbout() {
         return AboutDTO.wrap(repository.findById(1L).orElseThrow(
             () -> new ResponseStatusException(HttpStatus.NOT_FOUND))
@@ -31,7 +32,7 @@ public class AboutService {
     
     public void editAbout(AboutDTO aboutDTO) {
         About about = repository.findById(1L)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404))
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND)
         );
 
         about.setTitle(aboutDTO.title());
