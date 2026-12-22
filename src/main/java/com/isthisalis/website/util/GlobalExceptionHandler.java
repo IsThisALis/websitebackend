@@ -11,6 +11,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -46,6 +47,13 @@ public class GlobalExceptionHandler  {
         log.error("Found invalid argument: ", e);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
             .body(Map.of("error", "Invalid data (arg) caused error"));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<Map<String, String>> notFoundResource(Exception e) {
+        log.error("Can't find such resource: ", e);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+            .body(Map.of("error", "Can't find requested resorce, possibly not exists, please check resource path"));
     }
 
     @ExceptionHandler(Exception.class)
