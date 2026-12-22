@@ -2,8 +2,9 @@ package com.isthisalis.website.service;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatusCode;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.isthisalis.website.dto.ProjectDTO;
@@ -14,16 +15,21 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class ProjectsService {
     
     private final ProjectRepository repository;
 
 
+    @Transactional(readOnly = true)
     public ProjectDTO getProject(long id) {
-        return ProjectDTO.wrap(repository.findById(id).get());
+        Project project = repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return ProjectDTO.wrap(project);
     }
 
 
+    @Transactional(readOnly = true)
     public List<ProjectDTO> getProjects() {
         return repository.findAll().stream().map(ProjectDTO::wrap).toList();
     }
@@ -41,7 +47,7 @@ public class ProjectsService {
 
     public void editProject(long id, ProjectDTO projectDTO) {
         Project project = repository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(404)));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
         project.setName(projectDTO.name());
         project.setDescription(projectDTO.description());
