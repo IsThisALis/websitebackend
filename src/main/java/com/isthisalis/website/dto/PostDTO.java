@@ -5,12 +5,14 @@ import java.util.Set;
 
 import com.isthisalis.website.entity.Post;
 
+import jakarta.validation.constraints.NotBlank;
+
 /**
  * Post
  */
 public record PostDTO( 
   long id,
-  String title,
+  @NotBlank(message = "Title can't be blank") String title,
   String content,
   String image,
   Instant date,
