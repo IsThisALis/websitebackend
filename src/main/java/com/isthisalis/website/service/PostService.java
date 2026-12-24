@@ -1,5 +1,6 @@
 package com.isthisalis.website.service;
 
+import java.time.Instant;
 import java.util.List;
 
 import org.springframework.cache.annotation.CacheEvict;
@@ -62,6 +63,7 @@ public class PostService {
         Post post = postRepository.findById(postId)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         Comment comment = Comment.wrap(commentDTO);
+        comment.setCreatedAt(Instant.now());
         comment.setPost(post);
         post.getComments().add(comment);
         postRepository.save(post);  
