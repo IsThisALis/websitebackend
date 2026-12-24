@@ -5,12 +5,15 @@ import java.util.Set;
 
 import com.isthisalis.website.entity.Post;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 /**
  * Post
  */
 public record PostDTO( 
   long id,
-  String title,
+  @NotNull @NotBlank String title,
   String content,
   String image,
   Instant date,
