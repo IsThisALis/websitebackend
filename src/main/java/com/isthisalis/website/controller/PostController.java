@@ -29,25 +29,25 @@ public class PostController {
 
 
     @GetMapping("/{postId}/comments")
-    public List<CommentDTO> getComments(@PathVariable long postId) {
+    public List<CommentDTO> getComments(@PathVariable(name = "postId") long postId) {
         return postService.getComments(postId);
     }
 
 
     @PostMapping("/{postId}/comments")
-    public void addComment(@PathVariable long postId, @Valid @RequestBody CommentDTO comment) {
+    public void addComment(@PathVariable(name = "postId") long postId, @Valid @RequestBody CommentDTO comment) {
         postService.addComment(postId, comment);
     }
 
 
     @PatchMapping("/{postId}/comments/{commentId}")
-    public void editComment(@PathVariable long postId, @PathVariable long commentId, @Valid @RequestBody CommentDTO commentDTO) {
+    public void editComment(@PathVariable(name = "postId") long postId, @PathVariable(name = "commentId") long commentId, @Valid @RequestBody CommentDTO commentDTO) {
         postService.editComment(commentId, commentDTO);
     }
 
 
     @DeleteMapping("/{postId}/comments/{commentId}")
-    public void deleteComment(@PathVariable long postId, @PathVariable long commentId) {
+    public void deleteComment(@PathVariable(name = "postId") long postId, @PathVariable(name = "commentId") long commentId) {
         postService.deleteComment(commentId);
     }
 
@@ -59,19 +59,19 @@ public class PostController {
 
 
     @GetMapping("/{postId}")
-    public PostDTO getPost(@PathVariable long postId) {
+    public PostDTO getPost(@PathVariable(name = "postId") long postId) {
         return postService.getPost(postId);
     }
 
 
     @DeleteMapping("/{postId}")
-    public void deletePost(@PathVariable long postId) {
+    public void deletePost(@PathVariable(name = "postId") long postId) {
         postService.deletePost(postId);
     }
 
 
     @PatchMapping("/{postId}")
-    public void editPost(@PathVariable long postId, @Valid @RequestBody PostDTO postDTO) {
+    public void editPost(@PathVariable(name = "postId") long postId, @Valid @RequestBody PostDTO postDTO) {
         postService.editPost(postId, postDTO);
     }
     
